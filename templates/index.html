@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Online Music Player</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>🎧 Playlist</h2>
+
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="song" accept=".mp3" required>
+            <button>➕ Add Song</button>
+        </form>
+
+        <ul>
+            {% for s in songs %}
+            <li onclick="play('{{ s[2] }}')">{{ s[1] }}</li>
+            {% endfor %}
+        </ul>
+    </aside>
+
+    <main class="player">
+        <h1>🎶 Flask Music Player</h1>
+
+        <audio id="audio" controls>
+            <source id="source" src="">
+        </audio>
+    </main>
+
+</div>
+
+<script>
+const audio = document.getElementById("audio");
+const source = document.getElementById("source");
+
+function play(file) {
+    source.src = "/music/" + file;
+    audio.load();
+    audio.play();
+}
+</script>
+
+</body>
+</html>
+

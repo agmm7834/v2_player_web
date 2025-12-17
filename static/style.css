@@ -1,0 +1,91 @@
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #1e1e2f, #121212);
+    color: white;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 300px;
+    background: #22223b;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    margin-bottom: 15px;
+}
+
+.sidebar form {
+    margin-bottom: 20px;
+}
+
+.sidebar input {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 8px;
+    background: #5a5aff;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar li {
+    padding: 10px;
+    background: #3a3a5f;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sidebar li:hover {
+    background: #5a5aff;
+}
+
+/* Player */
+.player {
+    flex: 1;
+    text-align: center;
+    padding: 40px;
+}
+
+audio {
+    width: 80%;
+    margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    audio {
+        width: 100%;
+    }
+}
+
